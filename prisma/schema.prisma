@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Shree Tisai Grand - Lead Management
+model Lead {
+  id            String   @id @default(cuid())
+  name          String
+  phone         String
+  email         String?
+  message       String?
+  unitType      String?  // 1BHK, 2BHK, 3BHK
+  budget        String?
+  timeline      String?
+  purpose       String?  // self-use, investment
+  source        String?  // website, whatsapp, referral
+  utmSource     String?
+  utmMedium     String?
+  utmCampaign   String?
+  status        String   @default("new") // new, contacted, qualified, visited, booked, lost
+  leadScore     Int      @default(0)
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Site Visit Scheduling
+model SiteVisit {
+  id              String   @id @default(cuid())
+  name            String
+  phone           String
+  email           String?
+  visitDate       DateTime
+  timeSlot        String   // 10:00, 11:00, 12:00, 14:00, 15:00, 16:00, 17:00, 18:00
+  visitorCount    Int      @default(2)
+  unitPreference  String?  // 1BHK, 2BHK, 3BHK
+  specialRequests String?
+  status          String   @default("scheduled") // scheduled, confirmed, completed, cancelled, no-show
+  confirmationSent Boolean @default(false)
+  reminderSent    Boolean  @default(false)
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Testimonials
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  unitType    String?  // 1BHK, 2BHK, 3BHK
+  floor       String?
+  rating      Int      @default(5)
+  quote       String
+  designation String?
+  company     String?
+  featured    Boolean  @default(false)
+  approved    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Construction Progress
+model ConstructionPhase {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  startDate   DateTime?
+  endDate     DateTime?
+  progress    Int      @default(0)  // 0-100 percentage
+  status      String   @default("upcoming") // upcoming, in-progress, completed
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Newsletter Subscribers
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

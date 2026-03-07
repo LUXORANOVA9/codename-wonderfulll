@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   SHREE TISAI GRAND - RARE LIVING NARRATIVE
+   Brand Color System
+   ============================================ */
+
+:root {
+  /* Brand Colors */
+  --primary-blue: #0A4B6B;
+  --secondary-gold: #F2C07D;
+  --neutral-cream: #FDF8F3;
+  --dark-charcoal: #1A1A2E;
+  --accent-teal: #2C7A7B;
+  
+  /* CSS Variables for Tailwind */
+  --background: 40 33% 97%;
+  --foreground: 205 76% 23%;
+  --radius: 9999px;
+}
+
+/* Page Foundation */
+html, body, #root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: 'Barlow', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--neutral-cream);
+  color: var(--primary-blue);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+}
+
+/* ============================================
+   LIQUID GLASS COMPONENTS
+   ============================================ */
+@layer components {
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.08);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .liquid-glass-strong {
+    background: rgba(255, 255, 255, 0.12);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: none;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .liquid-glass-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.2) 80%,
+      rgba(255, 255, 255, 0.5) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Focus Ring */
+  .focus-ring:focus {
+    outline: 2px solid rgba(242, 192, 125, 0.3);
+    outline-offset: 2px;
+  }
+
+  /* Font Classes */
+  .font-heading {
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .font-body {
+    font-family: 'Barlow', sans-serif;
+  }
+
+  /* Brand Color Utilities */
+  .bg-brand-blue {
+    background-color: var(--primary-blue);
+  }
+
+  .bg-brand-gold {
+    background-color: var(--secondary-gold);
+  }
+
+  .bg-brand-cream {
+    background-color: var(--neutral-cream);
+  }
+
+  .text-brand-blue {
+    color: var(--primary-blue);
+  }
+
+  .text-brand-gold {
+    color: var(--secondary-gold);
+  }
+
+  /* Gold CTA Button */
+  .btn-gold {
+    background: linear-gradient(135deg, var(--secondary-gold) 0%, #E5A94E 100%);
+    color: var(--primary-blue);
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(242, 192, 125, 0.3);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(242, 192, 125, 0.4);
+  }
+
+  /* Blue Primary Button */
+  .btn-blue {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: 500;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-blue:hover {
+    background: #0D5A7A;
+    transform: translateY(-2px);
+  }
+
+  /* Section Styles */
+  .section-padding {
+    padding: 5rem 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding: 6rem 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding: 8rem 3rem;
+    }
+  }
+
+  /* Gradient Overlays */
+  .gradient-hero {
+    background: linear-gradient(180deg,
+      rgba(10, 75, 107, 0.85) 0%,
+      rgba(10, 75, 107, 0.7) 50%,
+      rgba(10, 75, 107, 0.9) 100%);
+  }
+
+  .gradient-sunset {
+    background: linear-gradient(135deg,
+      rgba(242, 192, 125, 0.1) 0%,
+      transparent 50%,
+      rgba(44, 122, 123, 0.1) 100%);
+  }
+
+  /* Decorative Elements */
+  .divider-gold {
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      var(--secondary-gold) 50%, 
+      transparent 100%);
+  }
+
+  /* Card Hover Effect */
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(10, 75, 107, 0.15);
+  }
+
+  /* Amenity Card */
+  .amenity-card {
+    background: white;
+    border: 1px solid rgba(10, 75, 107, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .amenity-card:hover {
+    border-color: var(--secondary-gold);
+    box-shadow: 0 10px 30px rgba(242, 192, 125, 0.2);
+  }
+
+  /* Connectivity Badge */
+  .connectivity-badge {
+    background: linear-gradient(135deg, var(--primary-blue), #0D5A7A);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neutral-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0D5A7A;
+}
+
+/* Tailwind Theme Extension */
+@theme inline {
+  --color-primary-blue: #0A4B6B;
+  --color-secondary-gold: #F2C07D;
+  --color-neutral-cream: #FDF8F3;
+  --color-dark-charcoal: #1A1A2E;
+  --color-accent-teal: #2C7A7B;
+}

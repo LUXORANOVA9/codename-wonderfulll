@@ -1,0 +1,31 @@
+{
+  "name": "Shree Tisai Grand - Luxury Living",
+  "short_name": "Tisai Grand",
+  "description": "26 Storeys of Elevated Living in Kalyan East, Thane District. Premium 1, 2, 3 BHK homes with 25+ exotic amenities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F3",
+  "theme_color": "#0A4B6B",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["real estate", "lifestyle", "business"],
+  "lang": "en-IN",
+  "screenshots": [
+    {
+      "src": "/gallery-1.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "label": "Shree Tisai Grand - Hero"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
